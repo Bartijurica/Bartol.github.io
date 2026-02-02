@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizFlow - Crowdfunding za obrazovnu aplikaciju</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset i osnovni stilovi */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* Header i logo */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            color: #4a6ee0;
+            font-size: 32px;
+        }
+        
+        .logo-text {
+            font-size: 28px;
+            font-weight: 700;
+            color: #333;
+        }
+        
+        .logo-text span {
+            color: #4a6ee0;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 600;
+            font-size: 17px;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: #4a6ee0;
+        }
+        
+        .donate-btn {
+            background-color: #4a6ee0;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        
+        .donate-btn:hover {
+            background-color: #3a5bc7;
+            transform: translateY(-3px);
+        }
+        
+        /* Banner */
+        .banner {
+            background: linear-gradient(135deg, #4a6ee0 0%, #6a8bf0 100%);
+            color: white;
+            text-align: center;
+            padding: 60px 0;
+            margin-bottom: 40px;
+        }
+        
+        .banner h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+        
+        .banner p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+        
+        .funding-stats {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 30px;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .progress-container {
+            width: 80%;
+            max-width: 600px;
+            margin: 30px auto 0;
+            background-color: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            height: 20px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background-color: #ffcc00;
+            width: 0%;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+        
+        /* Video sekcija */
+        .video-section {
+            margin-bottom: 50px;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: #333;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: #4a6ee0;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .video-container {
+            background-color: #1a1a2e;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            padding-top: 56.25%; /* 16:9 Aspect Ratio */
+            margin: 0 auto 30px;
+            max-width: 900px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .video-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+        
+        .video-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            color: #4a6ee0;
+        }
+        
+        .video-placeholder p {
+            font-size: 1.2rem;
+            text-align: center;
+            max-width: 80%;
+        }
+        
+        /* Opis aplikacije */
+        .description-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 40px;
+            margin-bottom: 50px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .description-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            color: #444;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .feature {
+            background-color: #f8f9ff;
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 4px solid #4a6ee0;
+        }
+        
+        .feature i {
+            color: #4a6ee0;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+        
+        .feature h3 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        /* Sekcija za ulaganje */
+        .investment-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 40px;
+            margin-bottom: 50px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .investment-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .investment-option {
+            background-color: #f8f9ff;
+            border: 2px solid #e6e9f5;
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .investment-option:hover {
+            transform: translateY(-5px);
+            border-color: #4a6ee0;
+            box-shadow: 0 10px 20px rgba(74, 110, 224, 0.1);
+        }
+        
+        .investment-option.selected {
+            border-color: #4a6ee0;
+            background-color: #eef1ff;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(74, 110, 224, 0.15);
+        }
+        
+        .investment-amount {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .investment-perks {
+            list-style: none;
+            margin: 20px 0;
+            text-align: left;
+            min-height: 120px;
+        }
+        
+        .investment-perks li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .investment-perks li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #4a6ee0;
+            font-weight: bold;
+        }
+        
+        .ownership-percentage {
+            background-color: #4a6ee0;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+        
+        .custom-investment {
+            margin-top: 30px;
+            background-color: #f8f9ff;
+            border-radius: 10px;
+            padding: 25px;
+            border: 2px dashed #c2c7e0;
+        }
+        
+        .custom-investment h3 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .custom-input {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .custom-input input {
+            flex: 1;
+            min-width: 200px;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1.1rem;
+        }
+        
+        .custom-input button {
+            background-color: #4a6ee0;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .custom-input button:hover {
+            background-color: #3a5bc7;
+        }
+        
+        .ownership-calculator {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #eef1ff;
+            border-radius: 8px;
+            text-align: center;
+            display: none;
+        }
+        
+        .ownership-calculator.show {
+            display: block;
+        }
+        
+        .calculated-percentage {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #4a6ee0;
+            margin-top: 5px;
+        }
+        
+        /* Call to action */
+        .cta-section {
+            background: linear-gradient(to right, #4a6ee0, #6a8bf0);
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+            border-radius: 10px;
+            margin-bottom: 50px;
+        }
+        
+        .cta-section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .cta-section p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .cta-btn {
+            background-color: white;
+            color: #4a6ee0;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            display: inline-block;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .cta-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #2a2a3e;
+            color: #ddd;
+            padding: 40px 0 20px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-column h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: #4a6ee0;
+        }
+        
+        .copyright {
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Modal za potvrdu investicije */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+        
+        .modal h3 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        .modal-amount {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #4a6ee0;
+            margin: 20px 0;
+        }
+        
+        .modal-percentage {
+            background-color: #4a6ee0;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .modal-btn {
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .confirm-btn {
+            background-color: #4a6ee0;
+            color: white;
+            border: none;
+        }
+        
+        .confirm-btn:hover {
+            background-color: #3a5bc7;
+        }
+        
+        .cancel-btn {
+            background-color: #f0f0f0;
+            color: #333;
+            border: 1px solid #ddd;
+        }
+        
+        .cancel-btn:hover {
+            background-color: #e0e0e0;
+        }
+        
+        /* Tablica s primjerima */
+        .examples-table {
+            width: 100%;
+            margin-top: 30px;
+            border-collapse: collapse;
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+        
+        .examples-table th, .examples-table td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .examples-table th {
+            background-color: #f8f9ff;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .examples-table tr:hover {
+            background-color: #f8f9ff;
+        }
+        
+        /* Responzivnost */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .banner h1 {
+                font-size: 2.2rem;
+            }
+            
+            .banner p {
+                font-size: 1.1rem;
+            }
+            
+            .funding-stats {
+                flex-direction: column;
+                gap: 25px;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .description-section, .investment-section {
+                padding: 25px;
+            }
+            
+            .description-text {
+                font-size: 1.1rem;
+            }
+            
+            .investment-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-section h2 {
+                font-size: 1.8rem;
+            }
+            
+            .modal-content {
+                padding: 30px 20px;
+            }
+            
+            .examples-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo-text {
+                font-size: 24px;
+            }
+            
+            .banner {
+                padding: 40px 0;
+            }
+            
+            .banner h1 {
+                font-size: 1.8rem;
+            }
+            
+            .video-placeholder p {
+                font-size: 1rem;
+            }
+            
+            .feature, .investment-option {
+                padding: 20px;
+            }
+            
+            .custom-input {
+                flex-direction: column;
+            }
+            
+            .custom-input input, .custom-input button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header s logom i navigacijom -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="logo-text">Quiz<span>Flow</span></div>
+                </div>
+                
+                <nav>
+                    <ul>
+                        <li><a href="#about">O projektu</a></li>
+                        <li><a href="#video">Video</a></li>
+                        <li><a href="#invest">Ulaganje</a></li>
+                        <li><a href="#support">Podrška</a></li>
+                    </ul>
+                </nav>
+                
+                <a href="#invest" class="donate-btn">Ulogaj u projekt</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Banner -->
+    <section class="banner">
+        <div class="container">
+            <h1>Investirajte u budućnost obrazovanja</h1>
+            <p>QuizFlow traži investitore za razvoj revolucionarne aplikacije za učenje. Postanite dio naše priče i ostvarite udio u tvrtki!</p>
+            
+            <div class="funding-stats">
+                <div class="stat">
+                    <div class="stat-value">€<span id="total-raised">0</span></div>
+                    <div class="stat-label">Prikupljeno od €50,000</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="total-investors">0</div>
+                    <div class="stat-label">Investitora</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="ownership-sold">0%</div>
+                    <div class="stat-label">Prodano udjela</div>
+                </div>
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-bar" id="funding-progress"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Glavni sadržaj -->
+    <main class="container">
+        <!-- Video sekcija -->
+        <section id="video" class="video-section">
+            <h2 class="section-title">Upoznajte QuizFlow</h2>
+            
+            <div class="video-container">
+                <div class="video-placeholder">
+                    <i class="fas fa-play-circle video-icon"></i>
+                    <p>embedded video</p>
+                </div>
+            </div>
+            
+        </section>
+
+        <!-- Opis aplikacije -->
+        <section id="about" class="description-section">
+            <h2 class="section-title">O aplikaciji QuizFlow</h2>
+            
+            <div class="description-text">
+                <p><strong>QuizFlow</strong> je rješenje dizajnirano za brzu, ponovnu i ciljanu provjeru znanja kroz kratke interaktivne kvizove. Aplikacija omogućuje unos predmeta i tema, odabir težine i vremena rješavanja, automatsko generiranje kvizova i detaljno praćenje rezultata te napretka.</p>
+                
+                <p>Učenici trebaju brze, ponovljive provjere znanja koje otkrivaju slabosti i usmjere učenje. QuizFlow kombinira jednostavno korisničko sučelje s osnovnom analizom rezultata kako bi učenicima omogućio ciljanu pripremu prije ispita.</p>
+            </div>
+            
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-bolt"></i>
+                    <h3>Brza provjera znanja</h3>
+                    <p>Kreirajte kvizove u nekoliko klikova i provjerite znanje u samo nekoliko minuta.</p>
+                </div>
+                
+                <div class="feature">
+                    <i class="fas fa-cogs"></i>
+                    <h3>Automatsko generiranje</h3>
+                    <p>Sustav automatski generira kvizove na temelju odabranih tema i težine.</p>
+                </div>
+                
+                <div class="feature">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Detaljna analiza</h3>
+                    <p>Prati napredak kroz vrijeme i identificiraj područja koja zahtijevaju dodatno učenje.</p>
+                </div>
+                
+                <div class="feature">
+                    <i class="fas fa-user-graduate"></i>
+                    <h3>Personalizirano učenje</h3>
+                    <p>Prilagođeni kvizovi temeljeni na prethodnim rezultatima i ciljevima učenja.</p>
+                </div>
+                <section class="description-section">
+            <h2 class="section-title">Galerija</h2>
+            <div class="gallery-container">
+                <div class="gallery-item">
+                    <img src="Picture1.png" alt="QuizFlow Sučelje 1">
+                    <div class="gallery-caption">Interaktivni Kvizovi</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="Picture2.png" alt="Radni prostor tima">
+                    <div class="gallery-caption">Naš Razvojni Tim</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="Picture3.png" alt="Analitika napretka">
+                    <div class="gallery-caption">Praćenje Napretka</div>
+                </div>
+            </div>
+
+        </section>
+            </div>
+        </section>
+
+        <!-- Sekcija za ulaganje -->
+        <section id="invest" class="investment-section">
+            <h2 class="section-title">Odaberite svoj paket ulaganja</h2>
+            <p style="text-align: center; margin-bottom: 30px; color: #666; font-size: 1.1rem;">
+                Investirajte u QuizFlow i postanite vlasnički udjel u našoj tvrtki. Linearno kalkuliranje: <strong>3% udjela za 5.000 €</strong> (0.0006% udjela po 1 €).
+            </p>
+            
+            <div class="investment-options">
+                <!-- Osnovni paket -->
+                <div class="investment-option" data-amount="100">
+                    <div class="investment-amount">€100</div>
+                    <h3>Početni investitor</h3>
+                    <ul class="investment-perks">
+                        <li>Ime na listi pokrovitelja</li>
+                        <li>Beta pristup aplikaciji</li>
+                        <li>Izvješće o napretku</li>
+                        <li>0.06% udjela u tvrtki</li>
+                    </ul>
+                    <div class="ownership-percentage" id="percentage-100">0.06% udjela</div>
+                    <button class="cta-btn" style="padding: 10px 25px; font-size: 1rem;">Odaberi</button>
+                </div>
+                
+                <!-- Srebrni paket -->
+                <div class="investment-option" data-amount="500">
+                    <div class="investment-amount">€500</div>
+                    <h3>Srebrni investitor</h3>
+                    <ul class="investment-perks">
+                        <li>Sve od prethodnog paketa</li>
+                        <li>Privilegirani pristup novim značajkama</li>
+                        <li>Osobni repozitorij kvizova</li>
+                        <li>0.3% udjela u tvrtki</li>
+                    </ul>
+                    <div class="ownership-percentage" id="percentage-500">0.3% udjela</div>
+                    <button class="cta-btn" style="padding: 10px 25px; font-size: 1rem;">Odaberi</button>
+                </div>
+                
+                <!-- Zlatni paket -->
+                <div class="investment-option" data-amount="1000">
+                    <div class="investment-amount">€1,000</div>
+                    <h3>Zlatni investitor</h3>
+                    <ul class="investment-perks">
+                        <li>Sve od prethodnog paketa</li>
+                        <li>Mentorski sesije s timom</li>
+                        <li>Godišnji izvještaji o poslovanju</li>
+                        <li>0.6% udjela u tvrtki</li>
+                    </ul>
+                    <div class="ownership-percentage" id="percentage-1000">0.6% udjela</div>
+                    <button class="cta-btn" style="padding: 10px 25px; font-size: 1rem;">Odaberi</button>
+                </div>
+                
+                <!-- Platinum paket -->
+                <div class="investment-option" data-amount="5000">
+                    <div class="investment-amount">€5,000</div>
+                    <h3>Platinum investitor</h3>
+                    <ul class="investment-perks">
+                        <li>Sve od prethodnog paketa</li>
+                        <li>Pozicija u savjetodavnom odboru</li>
+                        <li>Mogućnost utjecaja na razvoj</li>
+                        <li>3% udjela u tvrtki</li>
+                    </ul>
+                    <div class="ownership-percentage" id="percentage-5000">3% udjela</div>
+                    <button class="cta-btn" style="padding: 10px 25px; font-size: 1rem;">Odaberi</button>
+                </div>
+            </div>
+            
+            <!-- Tablica s primjerima -->
+            <div style="margin-top: 40px;">
+                <h3 style="text-align: center; margin-bottom: 20px;">Primjeri linearnog kalkuliranja udjela</h3>
+                <table class="examples-table">
+                    <thead>
+                        <tr>
+                            <th>Ulaganje (€)</th>
+                            <th>Postotak udjela</th>
+                            <th>Udio po 1 €</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>100 €</td>
+                            <td>0.06%</td>
+                            <td>0.0006%</td>
+                        </tr>
+                        <tr>
+                            <td>500 €</td>
+                            <td>0.30%</td>
+                            <td>0.0006%</td>
+                        </tr>
+                        <tr>
+                            <td>1.000 €</td>
+                            <td>0.60%</td>
+                            <td>0.0006%</td>
+                        </tr>
+                        <tr>
+                            <td>2.500 €</td>
+                            <td>1.50%</td>
+                            <td>0.0006%</td>
+                        </tr>
+                        <tr>
+                            <td>5.000 €</td>
+                            <td>3.00%</td>
+                            <td>0.0006%</td>
+                        </tr>
+                        <tr>
+                            <td>10.000 €</td>
+                            <td>6.00%</td>
+                            <td>0.0006%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Prilagođeno ulaganje -->
+            <div class="custom-investment">
+                <h3>Želite uložiti drugi iznos?</h3>
+                <p style="margin-bottom: 15px; color: #666;">Unesite iznos u eurima (minimalno 10 €) i izračunajte udio koji ćete ostvariti.</p>
+                <div class="custom-input">
+                    <input type="number" id="custom-amount" placeholder="Unesite iznos u eurima (min. 10 €)" min="10" step="10" value="2500">
+                    <button id="calculate-percentage">Izračunaj udio</button>
+                </div>
+                
+                <div class="ownership-calculator" id="calculator-result">
+                    <p>Za ulaganje od <strong id="calculated-amount">0</strong> € ostvarujete:</p>
+                    <div class="calculated-percentage" id="calculated-percentage">0%</div>
+                    <p>udjela u tvrtki QuizFlow</p>
+                    <p style="margin-top: 10px; font-size: 0.9rem; color: #666;">(0.0006% udjela po 1 €)</p>
+                    <button class="cta-btn" id="custom-invest-btn" style="margin-top: 15px; padding: 10px 25px;">Ulogaj ovaj iznos</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to action -->
+        <section class="cta-section">
+            <h2>Postanite dio obrazovne revolucije</h2>
+            <p>Vaše ulaganje neće samo pomoći u razvoju inovativne aplikacije, već će vam omogućiti udio u tvrtki s ogromnim potencijalom rasta. Investirajte danas i učinite QuizFlow stvarnošću!</p>
+            <button class="cta-btn" id="invest-now-btn">Ulogajte sada</button>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>QuizFlow</h3>
+                    <p>Inovativna aplikacija za interaktivno učenje kroz kvizove. Tražimo investitore za daljnji razvoj i širenje na tržište.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Linkovi</h3>
+                    <ul>
+                        <li><a href="#about">O projektu</a></li>
+                        <li><a href="#video">Video prezentacija</a></li>
+                        <li><a href="#invest">Ulaganje</a></li>
+                        <li><a href="#support">Podrška</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Kontakt za investitore</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> invest@quizflow.com</li>
+                        <li><i class="fas fa-phone"></i> +385 1 234 5678</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Zagrebačka ulica 123, Zagreb</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 QuizFlow. Sva prava pridržana. | Crowdfunding stranica za obrazovnu aplikaciju</p>
+                <p style="margin-top: 10px; font-size: 0.8rem;">Linearno kalkuliranje udjela: 3% za 5.000 € (0.0006% po 1 €)</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal za potvrdu investicije -->
+    <div class="modal" id="investment-modal">
+        <div class="modal-content">
+            <h3>Potvrda ulaganja</h3>
+            <p>Potvrdite da želite uložiti sljedeći iznos u QuizFlow:</p>
+            <div class="modal-amount" id="modal-amount">€0</div>
+            
+            <div id="modal-percentage-container">
+                <p>Ovim ulaganjem ostvarujete:</p>
+                <div class="modal-percentage" id="modal-percentage">0%</div>
+                <p>vlasničkog udjela u tvrtki QuizFlow.</p>
+                <p style="margin-top: 10px; font-size: 0.9rem; color: #666;">(0.0006% udjela po 1 €)</p>
+            </div>
+            
+            <div class="modal-buttons">
+                <button class="modal-btn cancel-btn" id="cancel-investment">Odustani</button>
+                <button class="modal-btn confirm-btn" id="confirm-investment">Potvrdi ulaganje</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Globalne varijable
+        let totalRaised = 0;
+        let totalInvestors = 0;
+        let totalOwnershipSold = 0; // Ukupni postotak prodanog udjela
+        let selectedAmount = 0;
+        let selectedPercentage = 0;
+        
+        // Konstantna stopa: 3% za 5000 € = 0.0006% po 1 €
+        const PERCENTAGE_PER_EURO = 0.0006;
+        
+        // Inicijalizacija stranice
+        document.addEventListener('DOMContentLoaded', function() {
+            // Izračunaj i prikaži postotke za pakete
+            calculateAndDisplayPackagePercentages();
+            
+            // Postavi početne vrijednosti
+            updateStats();
+            
+            // Odabir paketa ulaganja
+            const investmentOptions = document.querySelectorAll('.investment-option');
+            investmentOptions.forEach(option => {
+                option.addEventListener('click', function(e) {
+                    // Ako je klik na gumb, ne radi ništa (gumb ima svoj handler)
+                    if (e.target.tagName === 'BUTTON') return;
+                    
+                    selectInvestmentOption(this);
+                });
+                
+                // Handler za gumb unutar opcije
+                const button = option.querySelector('button');
+                button.addEventListener('click', function(e) {
+                    e.stopPropagation(); // Spriječi dvostruki okidač
+                    selectInvestmentOption(option);
+                });
+            });
+            
+            // Funkcija za odabir opcije ulaganja
+            function selectInvestmentOption(option) {
+                // Ukloni selektirani status sa svih opcija
+                investmentOptions.forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                
+                // Dodaj selektirani status na odabranu opciju
+                option.classList.add('selected');
+                
+                // Dohvati podatke
+                selectedAmount = parseInt(option.getAttribute('data-amount'));
+                selectedPercentage = calculatePercentage(selectedAmount);
+                
+                // Prikaži modal za potvrdu
+                showInvestmentModal(selectedAmount, selectedPercentage);
+            }
+            
+            // Gumb za ulaganje u CTA sekciji
+            document.getElementById('invest-now-btn').addEventListener('click', function() {
+                // Ako nije odabrana opcija, odaberi prvu
+                if (selectedAmount === 0) {
+                    const firstOption = document.querySelector('.investment-option');
+                    selectInvestmentOption(firstOption);
+                } else {
+                    showInvestmentModal(selectedAmount, selectedPercentage);
+                }
+            });
+            
+            // Kalkulator za prilagođeni iznos
+            document.getElementById('calculate-percentage').addEventListener('click', function() {
+                calculateCustomInvestment();
+            });
+            
+            // Enter tipka u input polju
+            document.getElementById('custom-amount').addEventListener('keyup', function(e) {
+                if (e.key === 'Enter') {
+                    calculateCustomInvestment();
+                }
+            });
+            
+            // Modal funkcionalnosti
+            const modal = document.getElementById('investment-modal');
+            const cancelBtn = document.getElementById('cancel-investment');
+            const confirmBtn = document.getElementById('confirm-investment');
+            
+            // Zatvori modal
+            cancelBtn.addEventListener('click', function() {
+                modal.style.display = 'none';
+            });
+            
+            // Potvrdi ulaganje
+            confirmBtn.addEventListener('click', function() {
+                processInvestment(selectedAmount, selectedPercentage);
+                modal.style.display = 'none';
+                
+                // Resetiraj odabir
+                investmentOptions.forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                
+                selectedAmount = 0;
+                selectedPercentage = 0;
+            });
+            
+            // Zatvori modal klikom izvan
+            window.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+            
+            // Glatki scroll za navigacijske linkove
+            document.querySelectorAll('nav a, .footer-column a').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    if (this.getAttribute('href').startsWith('#')) {
+                        e.preventDefault();
+                        const targetId = this.getAttribute('href');
+                        const targetElement = document.querySelector(targetId);
+                        
+                        if (targetElement) {
+                            window.scrollTo({
+                                top: targetElement.offsetTop - 80,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+        });
+        
+        // Funkcija za izračun postotka prema linearnoj stopi
+        function calculatePercentage(amount) {
+            return amount * PERCENTAGE_PER_EURO;
+        }
+        
+        // Funkcija za formatiranje postotka (2 decimale)
+        function formatPercentage(percentage) {
+            return percentage.toFixed(2) + '%';
+        }
+        
+        // Izračunaj i prikaži postotke za pakete
+        function calculateAndDisplayPackagePercentages() {
+            const packages = [
+                { amount: 100, elementId: 'percentage-100' },
+                { amount: 500, elementId: 'percentage-500' },
+                { amount: 1000, elementId: 'percentage-1000' },
+                { amount: 5000, elementId: 'percentage-5000' }
+            ];
+            
+            packages.forEach(pkg => {
+                const percentage = calculatePercentage(pkg.amount);
+                const element = document.getElementById(pkg.elementId);
+                if (element) {
+                    element.textContent = formatPercentage(percentage) + ' udjela';
+                }
+            });
+        }
+        
+        // Izračunaj prilagođenu investiciju
+        function calculateCustomInvestment() {
+            const customAmountInput = document.getElementById('custom-amount');
+            const amount = parseInt(customAmountInput.value);
+            
+            if (!amount || amount < 10) {
+                alert('Molimo unesite iznos od najmanje 10 €.');
+                return;
+            }
+            
+            // Izračunaj postotak udjela
+            const percentage = calculatePercentage(amount);
+            
+            // Prikaži rezultat
+            const calculatorResult = document.getElementById('calculator-result');
+            const calculatedAmount = document.getElementById('calculated-amount');
+            const calculatedPercentage = document.getElementById('calculated-percentage');
+            
+            calculatedAmount.textContent = amount.toLocaleString();
+            calculatedPercentage.textContent = formatPercentage(percentage);
+            
+            calculatorResult.classList.add('show');
+            
+            // Spremi podatke za kasniju potvrdu
+            selectedAmount = amount;
+            selectedPercentage = percentage;
+            
+            // Postavi handler za gumb prilagođenog ulaganja
+            const customInvestBtn = document.getElementById('custom-invest-btn');
+            customInvestBtn.onclick = function() {
+                showInvestmentModal(selectedAmount, selectedPercentage);
+            };
+        }
+        
+        // Prikaz modala za potvrdu ulaganja
+        function showInvestmentModal(amount, percentage) {
+            const modal = document.getElementById('investment-modal');
+            const modalAmount = document.getElementById('modal-amount');
+            const modalPercentage = document.getElementById('modal-percentage');
+            
+            modalAmount.textContent = '€' + amount.toLocaleString();
+            modalPercentage.textContent = formatPercentage(percentage);
+            
+            modal.style.display = 'flex';
+        }
+        
+        // Procesiranje ulaganja
+        function processInvestment(amount, percentage) {
+            // Povećaj ukupno prikupljeno
+            totalRaised += amount;
+            totalInvestors += 1;
+            totalOwnershipSold += percentage;
+            
+            // Ažuriraj prikaz
+            updateStats();
+            
+            // Prikaži potvrdu
+            let message = `Hvala vam na ulaganju od €${amount.toLocaleString()}!`;
+            message += ` Ostvarili ste ${formatPercentage(percentage)} udjela u tvrtki QuizFlow.`;
+            
+            alert(message);
+            
+            // Simulacija slanja podataka na server
+            console.log(`Nova investicija: ${amount}€, ${formatPercentage(percentage)} udjela`);
+        }
+        
+        // Ažuriranje statistika
+        function updateStats() {
+            // Ažuriraj prikupljeni iznos
+            document.getElementById('total-raised').textContent = totalRaised.toLocaleString();
+            
+            // Ažuriraj broj investitora
+            document.getElementById('total-investors').textContent = totalInvestors;
+            
+            // Ažuriraj prodani udio
+            document.getElementById('ownership-sold').textContent = formatPercentage(totalOwnershipSold);
+            
+            // Ažuriraj progress bar
+            const fundingGoal = 50000; // Cilj od 50.000 €
+            const fundingPercentage = Math.min((totalRaised / fundingGoal) * 100, 100);
+            document.getElementById('funding-progress').style.width = fundingPercentage + '%';
+        }
+    </script>
+    
+</body>
+</html>
